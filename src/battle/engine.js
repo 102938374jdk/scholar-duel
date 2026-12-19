@@ -35,6 +35,19 @@ function newGame(o) {
   startTurn(st, 0);
   return st;
 }
+/* 教學用：直接擺好雙方手牌／牌庫／場面／家園耐久／起始靈感。spec[i] = {hand:[card], deck:[card], board:[card], hp, mx} */
+function script(st, spec) {
+  for (let i = 0; i < 2; i++) {
+    const P = st.p[i], s = spec[i];
+    P.hand = (s.hand || []).slice(); P.deck = (s.deck || []).slice(); P.board = []; P.furn = []; P.fat = 0; P.played = [];
+    if (s.hp) P.hp = s.hp;
+    (s.board || []).forEach(c => { const u = summon(st, i, c, false); if (u) u.sick = false; });
+    P.mx = 0; P.mana = 0;
+  }
+  st.ev = []; st.turn = 0; startTurn(st, 0);
+  const P0 = st.p[0]; if (spec[0].mx) { P0.mx = spec[0].mx; P0.mana = spec[0].mx; }
+  st.ev = [];
+}
 function clone(st) {
   const u2 = u => Object.assign({}, u, { kw: new Set(u.kw) });
   return { rng: { s: st.rng.s }, uid: st.uid, turn: st.turn, cur: st.cur, ev: [], over: st.over, win: st.win, by: st.by,
@@ -296,6 +309,6 @@ function act(st, a) {
 }
 function winner(st) { return st.over ? st.win : null; }
 
-const API = { newGame, legal, act, winner, clone, value, effAtk, findUnit, targetList, cardNeed, heroOk, canAttack, attackTargets, rnd, rint, shuffle, HEROES, TEA, heroKey, HOME_HP, BOARD, FURN, HAND, GROW_MAX };
+const API = { newGame, script, summon, legal, act, winner, clone, value, effAtk, findUnit, targetList, cardNeed, heroOk, canAttack, attackTargets, rnd, rint, shuffle, HEROES, TEA, heroKey, HOME_HP, BOARD, FURN, HAND, GROW_MAX };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.SDEngine = API;
 })(typeof window !== 'undefined' ? window : globalThis);

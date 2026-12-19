@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const CARDS = window.SD_CARDS;
-const BY = {}; CARDS.forEach(c => { BY[c.id] = c; });
+const BY = Object.create(null); CARDS.forEach(c => { BY[c.id] = c; });
 const COLLECT = CARDS.filter(c => c.type !== 'mentor');
 const HEROES = {}; CARDS.filter(c => c.type === 'mentor').forEach(c => { HEROES[c.hero] = c; });
 const FACS = ['chi', 'edu', 'dev', 'cur'];
