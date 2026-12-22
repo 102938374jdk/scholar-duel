@@ -1,0 +1,42 @@
+/* 閘門：進入畫面、登入、申請、等待、下載進度。完全獨立，不依賴遊戲本體的樣式。 */
+html,body{margin:0;min-height:100%;background:#10242b;color:#fff3d6;font-family:"Noto Serif TC","Noto Sans TC",serif}
+body.g-on{overflow:hidden}
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#2b5a5c 0%,#16363b 55%,#0c1c21 100%);transition:opacity .5s}
+#gate.g-out{opacity:0;pointer-events:none}
+#gate[hidden]{display:none}
+.g-fog{position:absolute;inset:0;background:radial-gradient(circle at 50% 110%,rgba(255,225,160,.18),transparent 60%);pointer-events:none}
+.g-cards{position:absolute;inset:0;pointer-events:none}
+.g-card{position:absolute;left:var(--x);top:var(--y);width:70px;height:98px;border-radius:8px;transform:rotate(var(--r)) scale(var(--s));background:linear-gradient(160deg,#fbf0d6,#e8d4a8);box-shadow:0 6px 0 rgba(0,0,0,.25),inset 0 0 0 4px #f5e6c2,inset 0 0 0 5px rgba(74,52,40,.35);opacity:.55;animation:gDrift var(--t) ease-in-out var(--d) infinite alternate}
+.g-card.c1{background:linear-gradient(160deg,#f0b6a6,#d9705a)}.g-card.c2{background:linear-gradient(160deg,#b4d9c9,#4f9c8a)}.g-card.c3{background:linear-gradient(160deg,#b9c6ec,#5d70bd)}.g-card.c0{background:linear-gradient(160deg,#f3dd9a,#cfa037)}
+@keyframes gDrift{from{transform:translateY(0) rotate(var(--r)) scale(var(--s))}to{transform:translateY(-14px) rotate(calc(var(--r) + 5deg)) scale(var(--s))}}
+.g-mid{position:relative;display:grid;gap:18px;justify-items:center;text-align:center;padding:24px;width:min(420px,100%);box-sizing:border-box}
+.g-logo{display:flex;align-items:center;gap:14px}
+.g-seal{display:grid;place-items:center;width:60px;height:60px;border-radius:12px;background:#c8452f;color:#fff3d6;font:700 34px/1 "Noto Serif TC",serif;box-shadow:0 4px 0 #8e2a1c;transform:rotate(-6deg)}
+.g-logo h1{margin:0;font-size:44px;letter-spacing:.12em;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.g-logo.unlock .g-seal{animation:gOpen .9s ease-out both}
+@keyframes gOpen{0%{transform:scale(1) rotate(-6deg)}40%{transform:scale(1.35) rotate(8deg)}100%{transform:scale(1) rotate(-6deg)}}
+.g-say{margin:0;opacity:.9}
+.g-btn{font:700 17px "Noto Sans TC",sans-serif;border:0;border-radius:999px;padding:12px 26px;min-height:44px;cursor:pointer;background:#f1e3c2;color:#4a3428;box-shadow:0 4px 0 #bda673}
+.g-btn.main{background:linear-gradient(#ffd978,#f0a93a);box-shadow:0 4px 0 #b4741c}
+.g-btn.big{font-size:22px;padding:16px 40px;position:relative}.g-btn.big::after{content:'';position:absolute;inset:0;border-radius:999px;border:3px solid #ffd978;pointer-events:none;animation:gPulse 2.2s ease-out infinite}
+.g-btn:disabled{opacity:.55;cursor:default}
+.g-btn:focus-visible,.g-in:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@keyframes gPulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.25,1.5);opacity:0}}
+.g-box{display:grid;gap:12px;justify-items:center;width:100%}
+.g-t{font-size:22px;font-weight:700;margin:0}.g-t.open{color:#ffd978}
+.g-n{font-size:14px;opacity:.9;margin:0;font-family:"Noto Sans TC",sans-serif}.g-n a{color:#ffd978}
+.g-note{background:rgba(255,243,214,.15);padding:8px 12px;border-radius:12px;margin:0;font-family:"Noto Sans TC",sans-serif}
+.g-err{color:#ffb0a0;font-size:14px;min-height:1em;margin:0;font-family:"Noto Sans TC",sans-serif}
+.g-form{display:grid;gap:10px;width:100%;text-align:left}
+.g-fl{display:grid;gap:4px;font:700 14px "Noto Sans TC",sans-serif}
+.g-in{width:100%;box-sizing:border-box;font:16px "Noto Sans TC",sans-serif;padding:11px 14px;border-radius:12px;border:2px solid #d9c9a0;background:#fdf6e3;color:#3a2a20}
+.g-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.g-spin{display:flex;gap:8px}.g-spin i{width:12px;height:12px;border-radius:50%;background:#ffd978;animation:gBounce 1s ease-in-out infinite}.g-spin i:nth-child(2){animation-delay:.15s}.g-spin i:nth-child(3){animation-delay:.3s}
+@keyframes gBounce{50%{transform:translateY(-10px);opacity:.5}}
+.g-bar{width:100%;height:16px;border-radius:999px;background:rgba(255,243,214,.2);overflow:hidden}
+.g-bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#ffd978,#f0a93a);transition:transform .25s}
+.g-who{position:absolute;right:14px;bottom:12px;margin:0;font:13px "Noto Sans TC",sans-serif;opacity:.7}
+@media (max-width:430px){.g-logo h1{font-size:36px}.g-seal{width:50px;height:50px;font-size:28px}}
+@media (prefers-reduced-motion:reduce){.g-card,.g-btn.big::after,.g-spin i{animation:none}}
+.g-off{position:absolute;left:14px;bottom:12px;font:700 12px "Noto Sans TC",sans-serif;padding:3px 10px;border-radius:999px;background:rgba(255,243,214,.18);color:#ffd978}
+.g-bar[hidden]{display:none}

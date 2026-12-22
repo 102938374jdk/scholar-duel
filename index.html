@@ -3,41 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://www.gstatic.com https://apis.google.com https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google.com; font-src 'self' data:; connect-src 'self' https://www.google.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://www.google.com https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>學者對決</title>
 <link rel="stylesheet" href="vendor/fonts.css">
-<link rel="stylesheet" href="src/card/cards.css">
-<link rel="stylesheet" href="src/app/app.css">
-<link rel="stylesheet" href="src/app/v2.css">
-<link rel="stylesheet" href="src/app/v3.css">
+<link rel="stylesheet" href="src/gate/gate.css">
 </head>
 <body>
+<div id="gate"></div>
 <div id="app"></div>
 <noscript>需要開啟 JavaScript 才能遊玩。</noscript>
-<!-- 資料與紙藝繪圖（本機檔，不用 CDN） -->
-<script src="data/cards.js"></script>
-<script src="data/quiz.js"></script>
-<script src="vendor/h3_1data.js"></script>
-<script src="vendor/h3_2art.js"></script>
-<script src="vendor/h3_2furn.js"></script>
-<script src="vendor/k_2art.js"></script>
-<!-- 卡面 -->
-<script src="src/card/totems.js"></script>
-<script src="src/card/cards.js"></script>
-<!-- 網站 -->
-<script src="src/app/rules.js"></script>
-<script src="src/app/store.js"></script>
-<script src="src/app/ui.js"></script>
-<script src="src/app/chapters.js"></script>
-<script src="src/app/main.js"></script>
-<script src="src/app/guide.js"></script>
-<script src="src/app/p_dex.js"></script>
-<script src="src/app/p_lobby.js"></script>
-<script src="src/app/p_packs.js"></script>
-<script src="src/app/p_deck.js"></script>
-<script src="src/app/p_supply.js"></script>
-<script src="src/app/p_bounty.js"></script>
-<script src="src/app/p_battle.js"></script>
-<script src="src/app/p_save.js"></script>
+<!-- 公開頁只剩閘門；遊戲本體要登入並經站長核准後，由 SDNet.loadGame 下載注入（檔案清單見 src/gate/manifest.js） -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="src/net/net.js"></script>
+<script src="src/gate/manifest.js"></script>
+<script src="src/gate/gate.js"></script>
 </body>
 </html>
